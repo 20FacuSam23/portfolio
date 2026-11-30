@@ -1,45 +1,41 @@
-# Facundo Aragón — Portfolio
+# Laboratorio web · muestras técnicas
 
-Portfolio personal de desarrollo web y diseño. Publicado en **https://20facusam23.github.io/portfolio/**.
+Catálogo de maquetas técnicas, publicado en [GitHub Pages](https://20facusam23.github.io/portfolio/).
 
-## Experiencia
+## Muestras interactivas
 
-- Apertura tipográfica y geometría 3D dibujada en Canvas, con respuesta al puntero.
-- Galería de proyectos con filtros, detalles y enlaces a las demos o al código.
-- Presentación vertical de cuatro escenas en `presentacion.html`, con reproducción voluntaria, controles y opción de pantalla completa cuando el navegador la permite.
-- Navegación adaptable, acceso por teclado y preferencia de movimiento reducido. El botón de movimiento permite pausar las animaciones.
-- Email, portapapeles y enlaces de contacto directos. No hay un formulario que simule enviar mensajes.
+El [laboratorio](https://20facusam23.github.io/portfolio/muestras/) reúne siete maquetas técnicas con datos ficticios e interacciones en la pestaña.
 
-## Muestras recientes
+| Muestra | Qué permite explorar |
+| --- | --- |
+| [Tienda](https://20facusam23.github.io/portfolio/muestras/tienda/) | Búsqueda, categorías, talles, stock de ejemplo y carrito. |
+| [Aula](https://20facusam23.github.io/portfolio/muestras/aula/) | Clases, actividad y avance de aprendizaje. |
+| [Club](https://20facusam23.github.io/portfolio/muestras/club/) | Actividades, filtros, detalle e inscripción simulada. |
+| [Reservas](https://20facusam23.github.io/portfolio/muestras/reservas/) | Agenda, validación de fechas, horarios y superposiciones. |
+| [Interfaces](https://20facusam23.github.io/portfolio/muestras/interfaces/) | Componentes, temas, acentos y distribución. |
+| [Datos y SQL](https://20facusam23.github.io/portfolio/muestras/datos/) | Consultas predefinidas y modelo SQL de práctica descargable. |
+| [Panel académico](https://20facusam23.github.io/portfolio/muestras/facultad/) | Materias, estados, horarios y resultados ficticios. |
 
-La sección «Páginas reales» integra cuatro vistas públicas: A Remarla, Nuts, Aula Datalisting y Tienda Datalisting. Las vistas son miniaturas en tiempo real mediante iframes de GitHub Pages, no capturas PNG ni imágenes creadas artificialmente; se cargan de forma diferida, no admiten interacción dentro de la miniatura y ofrecen enlaces directos. Se aíslan de las sesiones existentes con un sandbox sin acceso al mismo origen. El backend de las funciones autenticadas puede no estar disponible y ninguna pantalla privada se incluye en las muestras.
+Las maquetas no utilizan cuentas reales ni solicitan credenciales. Sus acciones no realizan cobros, envían pedidos, registran inscripciones reales ni consultan datos académicos. Las páginas del laboratorio bloquean conexiones externas mediante su política de contenido.
 
-## Publicación
+## Material reutilizado
 
-El sitio es estático y no necesita compilación ni dependencias en producción. GitHub Pages sirve la raíz del repositorio. Se conservan rutas relativas para funcionar bajo `/portfolio/`.
+Se recuperaron patrones de los portfolios estático, React y Angular, reglas del proyecto de reservas, consultas de las prácticas SQL y exploraciones de catálogo, educación y actividades. Las nuevas maquetas adaptan esos ejercicios a un recorrido público independiente. El [detalle técnico](muestras/README.md) identifica qué se reutiliza y qué se preparó para esta versión.
 
-`index.html` contiene el portfolio, `css/` los estilos y `js/` las interacciones. Los datos de los proyectos están en `js/portfolio.js`. Las portadas gráficas y las capturas anteriores se identifican como tales en sus detalles.
+La presentación vertical permanece en `presentacion.html`. El laboratorio visual anterior sigue en `laboratorio-2026/`. Las portadas del laboratorio son composiciones vectoriales de interfaces, no capturas de aplicaciones en producción.
 
-La fuente Space Grotesk está alojada en `assets/fonts/`, con su licencia SIL Open Font License.
+## Desarrollo y comprobaciones
 
-## Comprobaciones
-
-Con Node.js 22 o posterior:
+Con Node.js 22 o posterior y Python 3:
 
 ```sh
 npm ci --ignore-scripts
-npm run check
-npm test
+python3 scripts/build_muestras.py
+node scripts/check-muestras.mjs
+python3 scripts/check_muestras_sql.py
+node --test tests/muestras.test.mjs
 ```
 
-Las comprobaciones validan sintaxis, referencias locales, navegación, atributos ARIA y comportamientos de filtros, menú, detalles, portapapeles, movimiento y presentación. Las pruebas de DOM no reemplazan la revisión visual en un navegador.
+El sitio es estático y GitHub Pages sirve la raíz; no necesita dependencias en producción. La fuente Space Grotesk se conserva en `assets/fonts/` con su licencia SIL Open Font License.
 
-## Composiciones para compartir
-
-`scripts/export_social.py` genera la imagen social del sitio y un video gráfico vertical de 18 segundos. Requiere Python con Pillow y NumPy, más FFmpeg instalado. El video es una composición animada del portfolio, no una grabación del navegador.
-
-```sh
-python3 scripts/export_social.py --output /ruta/de/salida/Facundo_Portfolio_Instagram_18s.mp4
-```
-
-Los videos exportados se guardan fuera del repositorio. La presentación web permanece disponible sin descargar un video.
+Las comprobaciones cubren referencias locales, HTML, CSS, ARIA, navegación, filtros, carrito, avances, reservas y consultas. Los resultados SQL se contrastan con SQLite. Las pruebas de DOM se complementan con revisión en navegador.

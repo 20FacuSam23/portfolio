@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "tienda",
+    "name": "Tienda",
+    "category": "comercio",
+    "tag": "Catálogo · variantes · carrito",
+    "stack": [
+      "HTML",
+      "CSS Grid",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "aula",
+    "name": "Aula",
+    "category": "educacion",
+    "tag": "Clases · navegación · avance",
+    "stack": [
+      "HTML semántico",
+      "JavaScript",
+      "Estado local"
+    ]
+  },
+  {
+    "slug": "club",
+    "name": "Club",
+    "category": "interfaces",
+    "tag": "Agenda · tarjetas · inscripciones",
+    "stack": [
+      "Diseño responsive",
+      "Dialog",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "reservas",
+    "name": "Reservas",
+    "category": "aplicaciones",
+    "tag": "Espacios · horarios · validación",
+    "stack": [
+      "Formularios",
+      "Validaciones",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "interfaces",
+    "name": "Interfaces",
+    "category": "interfaces",
+    "tag": "Componentes · temas · jerarquía",
+    "stack": [
+      "Componentes",
+      "CSS variables",
+      "Accesibilidad"
+    ]
+  },
+  {
+    "slug": "datos",
+    "name": "Datos y SQL",
+    "category": "datos",
+    "tag": "Consultas · relaciones · resultados",
+    "stack": [
+      "SQL",
+      "Relaciones",
+      "Tablas accesibles"
+    ]
+  },
+  {
+    "slug": "facultad",
+    "name": "Panel académico",
+    "category": "educacion",
+    "tag": "Materias · agenda · filtros",
+    "stack": [
+      "Tablas",
+      "Filtros",
+      "Diseño adaptable"
+    ]
+  }
+]
