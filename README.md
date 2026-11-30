@@ -1,6 +1,6 @@
-# Laboratorio web · muestras técnicas
+# Facundo · portfolio y laboratorio de interfaces
 
-Catálogo de maquetas técnicas, publicado en [GitHub Pages](https://20facusam23.github.io/portfolio/).
+Portfolio de desarrollo web y diseño, publicado en [GitHub Pages](https://20facusam23.github.io/portfolio/).
 
 ## Muestras interactivas
 
@@ -31,9 +31,8 @@ Con Node.js 22 o posterior y Python 3:
 ```sh
 npm ci --ignore-scripts
 python3 scripts/build_muestras.py
-node scripts/check-muestras.mjs
-python3 scripts/check_muestras_sql.py
-node --test tests/muestras.test.mjs
+npm run check
+npm test
 ```
 
 El sitio es estático y GitHub Pages sirve la raíz; no necesita dependencias en producción. La fuente Space Grotesk se conserva en `assets/fonts/` con su licencia SIL Open Font License.

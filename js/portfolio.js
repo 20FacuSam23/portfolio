@@ -84,7 +84,8 @@
     link.addEventListener("click", () => {
       if (!menuOpen) return;
       setMenu(false);
-      const target = document.querySelector(link.getAttribute("href"));
+      const href = link.getAttribute("href");
+      const target = href?.startsWith("#") ? document.querySelector(href) : null;
       if (target) {
         target.setAttribute("tabindex", "-1");
         target.focus({ preventScroll: true });
@@ -145,53 +146,88 @@
   }
 
   const projects = {
-    datalisting: {
-      eyebrow: "01 / PROYECTO PROPIO",
-      title: "Datalisting",
-      description:
-        "Un proyecto de plataforma web para crear tiendas con identidad propia, organizar catálogos y conectar la experiencia de compra con su gestión. El frontend público forma parte de un desarrollo más amplio.",
-      stack: ["HTML", "CSS", "JavaScript", "API REST", "Diseño de interfaces"],
-      note: "La tienda genérica es una demostración con catálogo ilustrativo y pedidos simulados. No ejecuta cobros reales. La portada del portfolio es una composición gráfica del proyecto.",
-      links: [
-        {
-          label: "Explorar la demo",
-          href: "https://20facusam23.github.io/datalisting-tienda/",
-        },
-      ],
-    },
-    nuts: {
-      eyebrow: "02 / COMERCIO & DISEÑO",
-      title: "Nuts",
-      description:
-        "Una tienda de productos naturales y dietéticos con catálogo, fichas de producto y carrito. Una identidad visual propia dentro del desarrollo de Datalisting.",
-      stack: ["Diseño web", "JavaScript", "Catálogo", "Carrito"],
-      note: "La disponibilidad y el registro de pedidos dependen del servidor de la tienda. La imagen del portfolio pertenece a una exploración anterior del diseño.",
-      links: [
-        {
-          label: "Explorar la tienda",
-          href: "https://20facusam23.github.io/datalisting-tienda/nuts/",
-        },
-      ],
-    },
-    attache: {
-      eyebrow: "03 / DESARROLLO FULL STACK",
-      title: "Attache",
-      description:
-        "Un proyecto de portfolio desarrollado con una interfaz en Angular y un backend en Spring Boot. Una exploración de la presentación personal, la formación, la experiencia y las habilidades dentro de una aplicación web.",
-      stack: ["Angular", "Spring Boot", "Java", "Frontend & backend"],
-      note: "La captura corresponde a una etapa anterior del diseño. No hay una demostración pública disponible actualmente.",
-      links: [],
-    },
-    reservas: {
-      eyebrow: "04 / APLICACIÓN & API",
-      title: "Sistema de reservas",
-      description:
-        "Una aplicación full stack para consultar espacios disponibles y crear reservas. El frontend consume una API REST y contempla estados de la interfaz y validaciones de los datos ingresados.",
-      stack: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL"],
-      note: "Proyecto de práctica técnica. La portada es una composición gráfica, no una captura de la aplicación. No hay una demostración pública disponible actualmente.",
-      links: [],
-    },
-  };
+  "datalisting": {
+    "eyebrow": "PROYECTO PROPIO / INTERFAZ",
+    "title": "Datalisting",
+    "description": "Una exploración de interfaz de comercio con catálogo, búsqueda, variantes y selección de productos. La muestra permite recorrer la experiencia de compra con datos ficticios y observar cómo responde cada control.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Diseño de interfaces"
+    ],
+    "note": "La maqueta es independiente. El pedido se simula en la pestaña y no realiza cobros ni se envía a un sistema real.",
+    "links": [
+      {
+        "label": "Probar tienda de muestra",
+        "href": "muestras/tienda/"
+      }
+    ]
+  },
+  "nuts": {
+    "eyebrow": "COMERCIO / DISEÑO",
+    "title": "Nuts",
+    "description": "Un trabajo de identidad e interfaz de catálogo dentro del recorrido de desarrollo de tiendas. La portada conserva una composición visual de ese proyecto; el enlace abre una muestra genérica para explorar filtros y carrito.",
+    "stack": [
+      "Diseño web",
+      "JavaScript",
+      "Catálogo",
+      "Carrito"
+    ],
+    "note": "La imagen pertenece a una exploración anterior del diseño. La muestra genérica usa productos y precios ficticios.",
+    "links": [
+      {
+        "label": "Explorar catálogo de muestra",
+        "href": "muestras/tienda/"
+      }
+    ]
+  },
+  "attache": {
+    "eyebrow": "DESARROLLO FULL STACK / INTERFACES",
+    "title": "Attache",
+    "description": "Un proyecto de portfolio con interfaz Angular y backend Spring Boot. De sus exploraciones de presentación se recupera el trabajo por secciones, la jerarquía del perfil y la composición de componentes para esta muestra técnica.",
+    "stack": [
+      "Angular",
+      "Spring Boot",
+      "Java",
+      "Interfaces"
+    ],
+    "note": "La muestra de componentes es estática e interactiva en el navegador. No se conecta al backend del proyecto original.",
+    "links": [
+      {
+        "label": "Probar componentes",
+        "href": "muestras/interfaces/"
+      },
+      {
+        "label": "Ver frontend Angular",
+        "href": "https://github.com/20FacuSam23/Portfolio-FrontEnd-Angular"
+      }
+    ]
+  },
+  "reservas": {
+    "eyebrow": "APLICACIÓN / VALIDACIONES",
+    "title": "Sistema de reservas",
+    "description": "Una aplicación full stack para consultar espacios y crear reservas. La muestra recupera sus reglas de horarios y agrega una agenda de ejemplo, validación de fechas y control de superposiciones para recorrer el comportamiento sin usar datos reales.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL"
+    ],
+    "note": "La demostración se ejecuta en la pestaña con datos ficticios. El código del proyecto original conserva su implementación de frontend y API.",
+    "links": [
+      {
+        "label": "Probar reservas de muestra",
+        "href": "muestras/reservas/"
+      },
+      {
+        "label": "Ver código del proyecto",
+        "href": "https://github.com/20FacuSam23/reservas-fullstack"
+      }
+    ]
+  }
+};
   const dialog = document.getElementById("project-dialog");
   let previousFocus = null;
   document.querySelectorAll("[data-project]").forEach((button) =>

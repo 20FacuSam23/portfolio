@@ -6,6 +6,20 @@ import { parse, walk } from 'css-tree';
 const root = process.cwd();
 const pages = ['muestras/index.html', ...readdirSync('muestras', { withFileTypes: true }).filter(entry => entry.isDirectory() && entry.name !== 'assets').map(entry => `muestras/${entry.name}/index.html`)];
 const titles = new Set(); let references = 0;
+function checkDemoPrivacy(directory) {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
+    const filename = path.join(directory, entry.name);
+    if (entry.isDirectory()) { checkDemoPrivacy(filename); continue; }
+    if (!/\.(html|mjs|js|json|sql|svg)$/.test(entry.name)) continue;
+    const source = readFileSync(filename, 'utf8');
+    assert(!/samela/i.test(source), `${filename}: identidad personal en una muestra`);
+    assert(!/(?:mailto:|tel:|wa\.me\/|api\.whatsapp\.com|instagram\.com|linkedin\.com)/i.test(source), `${filename}: contacto operativo en una muestra`);
+    for (const email of source.matchAll(/[\w.+-]+@([\w.-]+\.[a-z]{2,})/gi)) {
+      assert(/^(?:example\.(?:com|net|org)|[\w.-]+\.(?:invalid|test))$/i.test(email[1]), `${filename}: el correo debe ser de ejemplo`);
+    }
+  }
+}
+checkDemoPrivacy('muestras');
 function localReference(base, reference) {
   if (/^(https?:|mailto:|data:|tel:)/.test(reference)) return;
   const clean = reference.split(/[?#]/)[0]; if (!clean) return;
@@ -35,4 +49,7 @@ for (const file of pages) {
 const ast=parse(readFileSync('muestras/assets/lab.css','utf8'),{onParseError(error){throw error;}});
 walk(ast,node=>{if(node.type==='Url')localReference(path.join(root,'muestras/assets'),node.value);});
 for (const file of ['muestras/assets/app.mjs','muestras/assets/core.mjs']) assert(!/\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|document\.cookie/.test(readFileSync(file,'utf8')),`${file}: sin conexiones ni sesiones`);
+for (const file of ['index.html','reel-preview.html']) {
+  const source=readFileSync(file,'utf8'); assert(!source.includes('datalisting-aula/')&&!source.includes('datalisting-tienda/'),`${file}: enlaces retirados`); assert(!source.includes('portal-privacy-consent.js'),`${file}: sin telemetría`);
+}
 console.log(`${pages.length} páginas del laboratorio, CSP, etiquetas y ${references} referencias comprobadas.`);

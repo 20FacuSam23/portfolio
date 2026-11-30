@@ -5,8 +5,8 @@
   "type": "module",
   "description": "Portfolio estático de Facundo Aragón, publicado en GitHub Pages.",
   "scripts": {
-    "check": "node --check js/scene.js && node --check js/portfolio.js && node --check js/presentacion.js && node scripts/check.mjs",
-    "test": "node --test tests/portfolio.test.mjs"
+    "check": "node --check js/scene.js && node --check js/portfolio.js && node --check js/presentacion.js && node --check muestras/assets/core.mjs && node --check muestras/assets/app.mjs && node scripts/check.mjs && node scripts/check-muestras.mjs && python3 scripts/check_muestras_sql.py",
+    "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
     "css-tree": "^3.1.0",

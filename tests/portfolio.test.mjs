@@ -174,7 +174,7 @@ test("Cada proyecto abre detalles y enlaces reales; cerrar devuelve el foco", ()
       a.document.getElementById("dialog-description").textContent.length > 80,
     );
     for (const link of a.document.querySelectorAll("#dialog-actions a")) {
-      assert(link.href.startsWith("https://"));
+      assert(link.href.startsWith("https://") || link.getAttribute("href").startsWith("muestras/"));
       assert(link.rel.includes("noopener"));
     }
     a.click("#dialog-close");
@@ -189,7 +189,7 @@ test("Sin diálogo nativo, los proyectos conservan un destino utilizable", () =>
   a.click('[data-project="reservas"]');
   assert.equal(
     a.window.redirect,
-    "https://github.com/20FacuSam23/reservas-fullstack",
+    "muestras/reservas/",
   );
 });
 test("Movimiento reducido conserva el contenido visible y el control permite pausarlo", () => {
